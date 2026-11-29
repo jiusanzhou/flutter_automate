@@ -874,6 +874,11 @@ class UiElement {
   final bool isScrollable;
   final bool isEnabled;
 
+  /// A toggle (switch, checkbox, radio). [isChecked] is its state.
+  final bool isCheckable;
+  final bool isChecked;
+  final bool isFocused;
+
   const UiElement({
     required this.index,
     required this.type,
@@ -884,6 +889,9 @@ class UiElement {
     this.isClickable = false,
     this.isScrollable = false,
     this.isEnabled = true,
+    this.isCheckable = false,
+    this.isChecked = false,
+    this.isFocused = false,
   });
 
   factory UiElement.fromMap(Map<String, dynamic> map) {
@@ -906,6 +914,9 @@ class UiElement {
       isClickable: map['isClickable'] as bool? ?? false,
       isScrollable: map['isScrollable'] as bool? ?? false,
       isEnabled: map['isEnabled'] as bool? ?? true,
+      isCheckable: map['isCheckable'] as bool? ?? false,
+      isChecked: map['isChecked'] as bool? ?? false,
+      isFocused: map['isFocused'] as bool? ?? false,
     );
   }
 
@@ -928,6 +939,9 @@ class UiElement {
       'isClickable': isClickable,
       'isScrollable': isScrollable,
       'isEnabled': isEnabled,
+      'isCheckable': isCheckable,
+      'isChecked': isChecked,
+      'isFocused': isFocused,
     };
   }
 

@@ -462,7 +462,14 @@ class FlutterAutomatePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                         ),
                         "isClickable" to node.isClickable,
                         "isScrollable" to node.isScrollable,
-                        "isEnabled" to node.isEnabled
+                        "isEnabled" to node.isEnabled,
+                        // A toggle's state is otherwise invisible to the agent:
+                        // "Airplane mode" and its Switch are separate nodes, so
+                        // without these two the model cannot tell which one
+                        // carries the state, nor whether a tap flipped it.
+                        "isCheckable" to node.isCheckable,
+                        "isChecked" to node.isChecked,
+                        "isFocused" to node.isFocused
                     ))
                 }
                 
